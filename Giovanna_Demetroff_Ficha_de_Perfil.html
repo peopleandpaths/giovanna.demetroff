@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha de Perfil · Giovanna Demetroff · People & Paths</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#f4f4f4;padding:2rem 1rem;color:#1a1a1a}
+.page{max-width:800px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,0.08)}
+.top-bar{height:4px;background:linear-gradient(90deg,#67C089,#4A8AC9,#6D4C9E,#EC1C5C)}
+.header{padding:2rem 2.5rem 1.5rem;border-bottom:1px solid #eeeeee}
+.header-inner{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.header-name h1{font-size:22px;font-weight:600;color:#1a1a1a}
+.header-name p{font-size:13px;color:#767676;margin-top:4px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:.75rem}
+.badge{font-size:11px;padding:4px 10px;border-radius:4px;font-weight:500}
+.badge-g{background:#f0faf4;color:#1a6b3c;border:1px solid #67C089}
+.badge-b{background:#eaf3fc;color:#0c447c;border:1px solid #4A8AC9}
+.badge-p{background:#f0edf8;color:#3c2670;border:1px solid #6D4C9E}
+.badge-r{background:#fdedf2;color:#8c0a2f;border:1px solid #EC1C5C}
+.avatar{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#67C089,#4A8AC9);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;color:#fff;flex-shrink:0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:1.5rem 2.5rem;border-bottom:1px solid #eeeeee}
+.metric{background:#f7f7f7;border-radius:8px;padding:.875rem 1rem;border-top:2px solid}
+.metric.g{border-color:#67C089}
+.metric.b{border-color:#4A8AC9}
+.metric.p{border-color:#6D4C9E}
+.metric.r{border-color:#EC1C5C}
+.metric-label{font-size:11px;color:#767676;margin-bottom:4px}
+.metric-value{font-size:14px;font-weight:500;color:#1a1a1a;line-height:1.3}
+.metric-sub{font-size:11px;color:#767676;margin-top:3px}
+.body{padding:1.5rem 2.5rem}
+.section{margin-bottom:1.75rem}
+.section-title{font-size:12px;font-weight:500;color:#767676;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.875rem;padding-bottom:.5rem;border-bottom:1px solid #eeeeee}
+.timeline{position:relative;padding-left:16px;border-left:2px solid #eeeeee;margin-bottom:.5rem}
+.titem{position:relative;margin-bottom:.875rem}
+.tdot{position:absolute;left:-21px;top:4px;width:8px;height:8px;border-radius:50%;border:2px solid #fff}
+.tyear{font-size:11px;color:#767676;margin-bottom:1px}
+.ttitle{font-size:13px;font-weight:500;color:#1a1a1a}
+.tdesc{font-size:12px;color:#444;line-height:1.4;margin-top:1px}
+.ttag{display:inline-block;font-size:10px;padding:1px 6px;border-radius:8px;margin-top:3px;font-weight:500}
+.tag-best{background:#f0faf4;color:#1a6b3c}
+.tag-reactive{background:#fdedf2;color:#8c0a2f}
+.tag-search{background:#f0edf8;color:#3c2670}
+.anchor-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.anchor-name{font-size:12px;color:#444;min-width:185px}
+.anchor-bar-bg{flex:1;background:#eeeeee;border-radius:4px;height:6px;overflow:hidden}
+.anchor-bar-fill{height:100%;border-radius:4px}
+.anchor-score{font-size:12px;font-weight:500;color:#1a1a1a;min-width:24px;text-align:right}
+.tension{border-left:3px solid #EC1C5C;padding:.625rem .875rem;background:#f7f7f7;margin-bottom:.625rem}
+.tension-type{font-size:10px;color:#EC1C5C;font-weight:500;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.tension-text{font-size:12px;color:#444;line-height:1.45}
+.pills{display:flex;flex-wrap:wrap;gap:5px}
+.pill{font-size:11px;padding:3px 9px;border-radius:20px;font-weight:500}
+.pill-g{background:#f0faf4;color:#1a6b3c;border:1px solid #67C089}
+.pill-b{background:#eaf3fc;color:#0c447c;border:1px solid #4A8AC9}
+.pill-p{background:#f0edf8;color:#3c2670;border:1px solid #6D4C9E}
+.pill-gray{background:#f7f7f7;color:#444;border:1px solid #d8d8d8}
+.hyp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.hyp{border-radius:8px;padding:.875rem 1rem;border-top:3px solid}
+.hyp-a{border-color:#67C089;background:#f0faf4}
+.hyp-b{border-color:#4A8AC9;background:#eaf3fc}
+.hyp-c{border-color:#6D4C9E;background:#f0edf8}
+.hyp-d{border-color:#EC1C5C;background:#fdedf2}
+.hyp-label{font-size:10px;font-weight:500;color:#767676;margin-bottom:2px}
+.hyp-title{font-size:12px;font-weight:500;color:#1a1a1a;line-height:1.4}
+.hyp-sub{font-size:11px;color:#444;margin-top:3px;line-height:1.35}
+.quote-block{border-left:3px solid #67C089;padding:.875rem 1rem;background:#f7f7f7;margin-top:.25rem}
+.quote-text{font-size:13px;font-style:italic;color:#444;line-height:1.6;margin-bottom:.375rem}
+.quote-attr{font-size:11px;color:#767676}
+.footer{padding:1.25rem 2.5rem;border-top:1px solid #eeeeee;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.brand{display:flex;align-items:center;gap:8px;font-size:12px;color:#767676;font-weight:500}
+.dots{display:flex;gap:3px}
+.dot{width:7px;height:7px;border-radius:50%}
+.confidential{font-size:11px;color:#aaa}
+@media(max-width:620px){.metrics{grid-template-columns:repeat(2,1fr)}.hyp-grid{grid-template-columns:1fr}.header-inner{flex-direction:column-reverse}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top-bar"></div>
+
+  <div class="header">
+    <div class="header-inner">
+      <div class="header-name">
+        <h1>Giovanna Demetroff</h1>
+        <p>28 anos · Engenharia de Produção · FASB · orientação: Pedro Lozano · 14/05/26</p>
+        <div class="badges">
+          <span class="badge badge-g">Melhoria de processos</span>
+          <span class="badge badge-b">Excel · BI · Dados</span>
+          <span class="badge badge-p">Especialista técnica</span>
+          <span class="badge badge-r">Em recolocação</span>
+        </div>
+      </div>
+      <div class="avatar">GD</div>
+    </div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric g">
+      <div class="metric-label">formação</div>
+      <div class="metric-value">Eng. Produção</div>
+      <div class="metric-sub">FASB · 2019–2025</div>
+    </div>
+    <div class="metric b">
+      <div class="metric-label">especialização</div>
+      <div class="metric-value">Seg. Trabalho</div>
+      <div class="metric-sub">cursando · perita SP</div>
+    </div>
+    <div class="metric p">
+      <div class="metric-label">âncora dominante</div>
+      <div class="metric-value">Estabilidade</div>
+      <div class="metric-sub">5,8 / 6,0 · estrutural</div>
+    </div>
+    <div class="metric r">
+      <div class="metric-label">situação</div>
+      <div class="metric-value">Desempregada</div>
+      <div class="metric-sub">busca ativa · urgente</div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <div class="section">
+      <div class="section-title">trajetória resumida</div>
+      <div class="timeline">
+        <div class="titem">
+          <div class="tdot" style="background:#EC1C5C"></div>
+          <div class="tyear">2020 · 19 anos</div>
+          <div class="ttitle">Secretária — RB Autos</div>
+          <div class="tdesc">Criou processos e treinou vendedores espontaneamente — sem ser solicitada.</div>
+          <span class="ttag tag-reactive">entrada reativa</span>
+          <span class="ttag tag-best" style="margin-left:3px">iniciativa proativa</span>
+        </div>
+        <div class="titem">
+          <div class="tdot" style="background:#67C089"></div>
+          <div class="tyear">2021–2023 · 2,5 anos</div>
+          <div class="ttitle">Estagiária → Assistente — FI Group (Incentivo Fiscal P&D)</div>
+          <div class="tdesc">Melhor experiência. Excel avançado, análise de clientes, melhoria de processos. Promovida. Remuneração adequada.</div>
+          <span class="ttag tag-best">melhor emprego</span>
+        </div>
+        <div class="titem">
+          <div class="tdot" style="background:#aaaaaa"></div>
+          <div class="tyear">período posterior · quase 1 ano</div>
+          <div class="ttitle">Analista de Dados — Escritório de Advocacia</div>
+          <div class="tdesc">Sem desafio técnico, dados precários. Aprimorou BI. Pior experiência. Remuneração baixa.</div>
+          <span class="ttag tag-reactive">subutilização</span>
+        </div>
+        <div class="titem" style="margin-bottom:0">
+          <div class="tdot" style="background:#EC1C5C"></div>
+          <div class="tyear">2025–2026 · atual</div>
+          <div class="ttitle">Trabalho de entrega · sobrevivência</div>
+          <div class="tdesc">"Estudei tanto para entregar um pacote." Em busca de recolocação.</div>
+          <span class="ttag tag-search">busca ativa</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">âncoras de carreira — top 5</div>
+      <div class="anchor-row">
+        <span class="anchor-name">Estabilidade e Segurança</span>
+        <div class="anchor-bar-bg"><div class="anchor-bar-fill" style="width:96.7%;background:#4A8AC9"></div></div>
+        <span class="anchor-score">5,8</span>
+      </div>
+      <div class="anchor-row">
+        <span class="anchor-name">Técnica / Funcional</span>
+        <div class="anchor-bar-bg"><div class="anchor-bar-fill" style="width:83.3%;background:#6D4C9E"></div></div>
+        <span class="anchor-score">5,0</span>
+      </div>
+      <div class="anchor-row">
+        <span class="anchor-name">Estilo de Vida</span>
+        <div class="anchor-bar-bg"><div class="anchor-bar-fill" style="width:76.7%;background:#67C089"></div></div>
+        <span class="anchor-score">4,6</span>
+      </div>
+      <div class="anchor-row">
+        <span class="anchor-name">Desafio Puro</span>
+        <div class="anchor-bar-bg"><div class="anchor-bar-fill" style="width:66.7%;background:#9ab8d8"></div></div>
+        <span class="anchor-score">4,0</span>
+      </div>
+      <div class="anchor-row">
+        <span class="anchor-name">Dedicação a uma Causa</span>
+        <div class="anchor-bar-bg"><div class="anchor-bar-fill" style="width:63.3%;background:#9ab8d8"></div></div>
+        <span class="anchor-score">3,8</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">tensões centrais</div>
+      <div class="tension">
+        <div class="tension-type">identidade × visibilidade</div>
+        <div class="tension-text"><strong>Quer reconhecimento pela competência, mas tem pavor de se expor.</strong> Falar em público é sua maior dificuldade declarada. Oratória é o nó a trabalhar.</div>
+      </div>
+      <div class="tension">
+        <div class="tension-type">segurança × sentido</div>
+        <div class="tension-text"><strong>Trabalho atual fere sua identidade.</strong> "Estudei tanto para entregar um pacote." Urgência de recolocação é financeira e de dignidade.</div>
+      </div>
+      <div class="tension">
+        <div class="tension-type">trajetória sempre reativa</div>
+        <div class="tension-text"><strong>Nunca fez uma movimentação proativa de carreira.</strong> Este processo pode ser a primeira vez que ela age antes da circunstância forçar.</div>
+      </div>
+      <div class="tension">
+        <div class="tension-type">perfeccionismo × velocidade</div>
+        <div class="tension-text"><strong>Ela própria nomeia: "muito perfeccionista."</strong> Aliado à timidez, pode gerar paralisia na busca ativa. Precisa de estrutura e ritmo.</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">forças consistentes</div>
+      <div class="pills">
+        <span class="pill pill-g">Melhoria de processos</span>
+        <span class="pill pill-b">Excel / BI avançado</span>
+        <span class="pill pill-p">Análise de dados</span>
+        <span class="pill pill-g">Iniciativa técnica espontânea</span>
+        <span class="pill pill-b">Aprendizado autodidata</span>
+        <span class="pill pill-p">Qualidade / normas técnicas</span>
+        <span class="pill pill-gray">Trabalho autônomo e focado</span>
+        <span class="pill pill-gray">Lealdade e comprometimento</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">hipóteses de caminho</div>
+      <div class="hyp-grid">
+        <div class="hyp hyp-a">
+          <div class="hyp-label">Hipótese A · muito alta aderência</div>
+          <div class="hyp-title">Qualidade, processos e melhoria contínua</div>
+          <div class="hyp-sub">Analista de Qualidade / Processos · LEAN · Indicadores · Eng. Produção aplicada</div>
+        </div>
+        <div class="hyp hyp-b">
+          <div class="hyp-label">Hipótese B · alta aderência</div>
+          <div class="hyp-title">Segurança do Trabalho como especialidade</div>
+          <div class="hyp-sub">SST em empresa CLT + perícia judicial como renda complementar</div>
+        </div>
+        <div class="hyp hyp-c">
+          <div class="hyp-label">Hipótese C · média-alta</div>
+          <div class="hyp-title">Análise de dados / BI em contexto técnico</div>
+          <div class="hyp-sub">Power BI · SQL · empresa com cultura de dados real</div>
+        </div>
+        <div class="hyp hyp-d">
+          <div class="hyp-label">Hipótese D · horizonte longo</div>
+          <div class="hyp-title">Docência técnica / consultoria em processos</div>
+          <div class="hyp-sub">Eng. Produção + SST + experiência de campo. 5–8 anos.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote-block">
+      <div class="quote-text">"Em todos os lugares que trabalhei, eu via o que precisava melhorar e ia atrás — pesquisando, criando, organizando. Não precisava que ninguém pedisse."</div>
+      <div class="quote-attr">Padrão inferido da trajetória de Giovanna Demetroff · checklist + 3 instrumentos · 14/05/26</div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div class="brand">
+      <div class="dots">
+        <div class="dot" style="background:#67C089"></div>
+        <div class="dot" style="background:#4A8AC9"></div>
+        <div class="dot" style="background:#6D4C9E"></div>
+        <div class="dot" style="background:#EC1C5C"></div>
+      </div>
+      People & Paths · Definindo Caminhos
+    </div>
+    <div class="confidential">Uso interno · Orientação de carreira · v2 · 4 instrumentos</div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa de Hipóteses · Giovanna Demetroff · People & Paths</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#f4f4f4;padding:2rem 1rem;color:#1a1a1a}
+.page{max-width:900px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,0.08)}
+.top-bar{height:4px;background:linear-gradient(90deg,#67C089,#4A8AC9,#6D4C9E,#EC1C5C)}
+.header{padding:1.75rem 2.5rem 1.25rem;border-bottom:1px solid #eeeeee;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.header h1{font-size:20px;font-weight:600;color:#1a1a1a}
+.header p{font-size:13px;color:#767676;margin-top:3px}
+.nota-rev{background:#f0faf4;border:0.5px solid #67C089;border-radius:8px;padding:.75rem 1.25rem;margin:1rem 2.5rem;font-size:13px;color:#1a6b3c;line-height:1.5}
+.nota-rev strong{font-weight:500}
+.tabs{display:flex;gap:0;padding:0 2.5rem;border-bottom:1px solid #eeeeee;overflow-x:auto}
+.tab{padding:10px 20px;font-size:13px;font-weight:500;color:#767676;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;background:none;border-top:none;border-left:none;border-right:none}
+.tab.active{color:#1a1a1a;border-bottom-color:#4A8AC9}
+.panel{display:none;padding:2rem 2.5rem}
+.panel.active{display:block}
+.hyp-card{border:0.5px solid #d8d8d8;border-radius:10px;overflow:hidden;margin-bottom:1.5rem}
+.hyp-head{padding:1rem 1.25rem;background:#f7f7f7;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.hyp-head-left{display:flex;align-items:center;gap:12px}
+.hyp-letter{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;flex-shrink:0;border:2px solid}
+.la{color:#1a6b3c;border-color:#67C089;background:#f0faf4}
+.lb{color:#0c447c;border-color:#4A8AC9;background:#eaf3fc}
+.lc{color:#3c2670;border-color:#6D4C9E;background:#f0edf8}
+.ld{color:#8c0a2f;border-color:#EC1C5C;background:#fdedf2}
+.hyp-head-title h2{font-size:15px;font-weight:500;color:#1a1a1a}
+.hyp-head-title p{font-size:12px;color:#767676;margin-top:2px}
+.badge{font-size:11px;padding:4px 10px;border-radius:4px;font-weight:500}
+.ba{background:#f0faf4;color:#1a6b3c;border:1px solid #67C089}
+.bb{background:#eaf3fc;color:#0c447c;border:1px solid #4A8AC9}
+.bc{background:#f0edf8;color:#3c2670;border:1px solid #6D4C9E}
+.bd{background:#fdedf2;color:#8c0a2f;border:1px solid #EC1C5C}
+.hyp-body{padding:1.25rem}
+.anchor-scores{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.25rem;padding-bottom:1.25rem;border-bottom:1px solid #eeeeee}
+.as{font-size:12px;padding:4px 10px;border-radius:4px;font-weight:500}
+.as-g{background:#f0faf4;color:#1a6b3c}
+.as-b{background:#eaf3fc;color:#0c447c}
+.as-p{background:#f0edf8;color:#3c2670}
+.as-gray{background:#f7f7f7;color:#767676;border:1px solid #d8d8d8}
+.grid22{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.block h3{font-size:12px;font-weight:500;color:#767676;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.5rem}
+.block ul{list-style:none;padding:0}
+.block ul li{font-size:13px;color:#444;padding:3px 0;padding-left:12px;position:relative;line-height:1.45}
+.block ul li:before{content:"–";position:absolute;left:0;color:#aaa}
+.block ul li strong{font-weight:500;color:#1a1a1a}
+.comp-table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+.comp-table th{font-size:11px;font-weight:500;color:#767676;text-align:left;padding:.5rem .75rem;border-bottom:1px solid #eeeeee;background:#f7f7f7;overflow:hidden}
+.comp-table td{padding:.625rem .75rem;border-bottom:0.5px solid #eeeeee;color:#444;vertical-align:top;word-wrap:break-word}
+.comp-table tr:last-child td{border-bottom:none}
+.comp-table td:first-child{font-weight:500;color:#1a1a1a}
+.ind{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle;flex-shrink:0}
+.ind-g{background:#67C089}
+.ind-b{background:#4A8AC9;opacity:0.5}
+.ind-r{background:#EC1C5C}
+.ind-gray{background:#eeeeee;border:1px solid #d8d8d8}
+.legend{display:flex;gap:16px;flex-wrap:wrap;padding:.875rem 1.25rem;background:#f7f7f7;border-top:1px solid #eeeeee;font-size:12px;color:#444}
+.legend-item{display:flex;align-items:center;gap:5px}
+.plano{background:#f7f7f7;border-radius:8px;padding:1.25rem;margin-top:1.5rem;border-top:2px solid #4A8AC9}
+.plano h3{font-size:13px;font-weight:500;color:#1a1a1a;margin-bottom:.875rem}
+.plano-item{display:flex;gap:10px;margin-bottom:.75rem}
+.plano-item:last-child{margin-bottom:0}
+.plano-num{width:22px;height:22px;border-radius:50%;background:#4A8AC9;color:#fff;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.plano-text{font-size:13px;color:#444;line-height:1.5}
+.plano-text strong{font-weight:500;color:#1a1a1a}
+.footer{padding:1.25rem 2.5rem;border-top:1px solid #eeeeee;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.brand{display:flex;align-items:center;gap:8px;font-size:12px;color:#767676;font-weight:500}
+.dots{display:flex;gap:3px}
+.dot{width:7px;height:7px;border-radius:50%}
+.confidential{font-size:11px;color:#aaa}
+@media(max-width:620px){.grid22{grid-template-columns:1fr}.comp-table{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top-bar"></div>
+  <div class="header">
+    <div>
+      <h1>Mapa de Hipóteses · Giovanna Demetroff</h1>
+      <p>Orientação de carreira · 4 instrumentos · v2 · People &amp; Paths · 14/05/26</p>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('rotas',this)">Todas as rotas</button>
+    <button class="tab" onclick="showTab('comp',this)">Comparativo</button>
+    <button class="tab" onclick="showTab('plano',this)">Plano 0–6 meses</button>
+  </div>
+
+  <div id="tab-rotas" class="panel active">
+
+    <!-- A -->
+    <div class="hyp-card">
+      <div class="hyp-head">
+        <div class="hyp-head-left">
+          <div class="hyp-letter la">A</div>
+          <div class="hyp-head-title">
+            <h2>Qualidade, processos e melhoria contínua</h2>
+            <p>Analista de Qualidade · Analista de Processos · Excelência Operacional · LEAN · Indicadores (KPI)</p>
+          </div>
+        </div>
+        <span class="badge ba">Muito alta aderência</span>
+      </div>
+      <div class="hyp-body">
+        <div class="anchor-scores">
+          <span class="as as-p">Técnica 5,0 ✓✓</span>
+          <span class="as as-b">Estabilidade 5,8 ✓</span>
+          <span class="as as-g">Estilo de vida 4,6 ✓</span>
+          <span class="as as-p">Lógica-mat. 45 pts ✓</span>
+          <span class="as as-g">Qualidade — matéria de interesse</span>
+        </div>
+        <div class="grid22">
+          <div class="block">
+            <h3>o que já tem</h3>
+            <ul>
+              <li>Formação em Eng. de Produção — área central de qualidade e processos</li>
+              <li>Criou processos espontaneamente na RB Autos e na FI Group</li>
+              <li>Excel avançado + análise de indicadores na prática</li>
+              <li>Qualidade foi matéria de destaque na graduação</li>
+              <li>Lógico-matemática isolada no topo (45 pts) — base de análise de processos</li>
+              <li>Iniciativa autodidata: "pesquisava no Google o que precisava ter"</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3>o que falta construir</h3>
+            <ul>
+              <li>Certificação LEAN / Six Sigma (Green Belt ou Yellow Belt)</li>
+              <li>Experiência formal com título de Analista de Qualidade no currículo</li>
+              <li>Vocabulário técnico de gestão de processos (BPMN, PDCA, FMEA)</li>
+              <li>Portfólio dos processos que já criou (retroativamente documentar)</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3>próximos passos</h3>
+            <ul>
+              <li>Reformular currículo com foco em melhoria de processos e indicadores</li>
+              <li>Mapear vagas de Analista de Qualidade / Processos em empresas industriais</li>
+              <li>Yellow Belt (gratuito online) como certificação rápida de diferenciação</li>
+              <li>Documentar os processos que criou na RB e na FI como cases</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3>riscos e mitigações</h3>
+            <ul>
+              <li><strong>Risco:</strong> cargo pode exigir apresentações internas — trabalhar oratória em paralelo</li>
+              <li><strong>Risco:</strong> ambiente industrial pode ter ritmo diferente do que ela está acostumada — validar cultura da empresa na entrevista</li>
+              <li><strong>Mitigação:</strong> hipótese de menor ruptura — usa o que já sabe, com nome e estrutura formal</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- B -->
+    <div class="hyp-card">
+      <div class="hyp-head">
+        <div class="hyp-head-left">
+          <div class="hyp-letter lb">B</div>
+          <div class="hyp-head-title">
+            <h2>Segurança do Trabalho como especialidade técnica</h2>
+            <p>Técnica de SST · Engenheira de Segurança · Perícia Judicial (complementar)</p>
+          </div>
+        </div>
+        <span class="badge bb">Alta aderência</span>
+      </div>
+      <div class="hyp-body">
+        <div class="anchor-scores">
+          <span class="as as-b">Estabilidade 5,8 ✓✓</span>
+          <span class="as as-p">Técnica 5,0 ✓</span>
+          <span class="as as-g">Causa 3,8 ✓</span>
+          <span class="as as-gray">Pós cursando</span>
+          <span class="as as-gray">Perita cadastrada SP</span>
+        </div>
+        <div class="grid22">
+          <div class="block">
+            <h3>o que já tem</h3>
+            <ul>
+              <li>Pós-graduação em andamento na área — caminho já iniciado</li>
+              <li>Já cadastrada como perita na Justiça de SP — diferencial raro para 28 anos</li>
+              <li>Eng. de Produção como base habilitante para SST</li>
+              <li>Interface com Qualidade (normas, processos, conformidade)</li>
+              <li>Dedicação a uma causa presente (3,8) — proteger pessoas satisfaz esse valor</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3>o que falta construir</h3>
+            <ul>
+              <li>Concluir a pós-graduação (prioridade)</li>
+              <li>Primeira experiência formal em SST em empresa</li>
+              <li>Ampliar rede de contatos no segmento (CREA, sindicatos, associações)</li>
+              <li>Acumular casos periciais para consolidar a rota complementar</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3>próximos passos</h3>
+            <ul>
+              <li>Priorizar conclusão da pós (prazo e disciplinas restantes)</li>
+              <li>Buscar estágio ou júnior em SST em empresa industrial ou construtora</li>
+              <li>Mapear empresas que contratam Técnica/Eng. de Segurança na região</li>
+              <li>Manter cadastro de perita ativo e buscar primeiros casos</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3>riscos e mitigações</h3>
+            <ul>
+              <li><strong>Risco:</strong> SST em campo pode exigir mobilidade e presença física — verificar compatibilidade com estilo de vida</li>
+              <li><strong>Risco:</strong> perícia exige exposição pública (laudos, audiências) — preparar a oratória</li>
+              <li><strong>Mitigação:</strong> hipótese de construção gradual — pós já em curso, perita já cadastrada. Tempo a favor.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- C -->
+    <div class="hyp-card">
+      <div class="hyp-head">
+        <div class="hyp-head-left">
+          <div class="hyp-letter lc">C</div>
+          <div class="hyp-head-title">
+            <h2>Análise de dados e BI em contexto técnico</h2>
+            <p>Analista de BI · Analista de Dados · Analista de Indicadores · empresa com cultura de dados real</p>
+          </div>
+        </div>
+        <span class="badge bc">Média-alta aderência</span>
+      </div>
+      <div class="hyp-body">
+        <div class="anchor-scores">
+          <span class="as as-p">Lógica-mat. 45 pts ✓✓</span>
+          <span class="as as-b">Excel avançado ✓</span>
+          <span class="as as-g">BI aprimorado na advocacia ✓</span>
+          <span class="as as-gray">Frustração era o ambiente, não a função</span>
+        </div>
+        <div class="grid22">
+          <div class="block">
+            <h3>o que já tem</h3>
+            <ul>
+              <li>Excel avançado consolidado — reconhecida como referência na FI Group</li>
+              <li>Aprimorou Business Intelligence durante o período na advocacia</li>
+              <li>Lógica-matemática isolada no topo — base natural para análise de dados</li>
+              <li>Experiência prática com controle de indicadores em dois empregos</li>
+              <li>Preferência declarada por organizar dados em tabelas e gráficos (nota máxima)</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3>o que falta construir</h3>
+            <ul>
+              <li>Certificação Power BI (Microsoft — gratuita e rápida) ou SQL básico</li>
+              <li>Portfólio de dashboards ou análises (pode ser criado agora)</li>
+              <li>Experiência em empresa com cultura de dados real (não advocacia)</li>
+              <li>Formalizar o que já sabe em linguagem de mercado (BI, ETL, KPI, visualização)</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3>próximos passos</h3>
+            <ul>
+              <li>Curso Power BI (4–8 semanas, gratuito no Microsoft Learn)</li>
+              <li>Criar 2–3 dashboards de portfólio com dados públicos ou casos da trajetória</li>
+              <li>Buscar vagas de Analista de BI Junior em empresa industrial ou de serviços com cultura de dados</li>
+              <li>Combinar com hipótese A: analista de processos com foco em indicadores</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3>riscos e mitigações</h3>
+            <ul>
+              <li><strong>Risco:</strong> área de dados tem alta competição — diferencial está na combinação com Eng. Produção (contexto industrial)</li>
+              <li><strong>Risco:</strong> pode repetir o padrão da advocacia se escolher empresa sem cultura de dados — filtrar muito bem na seleção</li>
+              <li><strong>Nota:</strong> hipótese C se fortalece quando combinada com A — Analista de Indicadores / Processos é o perfil híbrido ideal</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- D -->
+    <div class="hyp-card">
+      <div class="hyp-head">
+        <div class="hyp-head-left">
+          <div class="hyp-letter ld">D</div>
+          <div class="hyp-head-title">
+            <h2>Docência técnica e consultoria em processos</h2>
+            <p>Professora de Eng. Produção / SST · Consultora de processos · horizonte 5–8 anos</p>
+          </div>
+        </div>
+        <span class="badge bd">Horizonte longo</span>
+      </div>
+      <div class="hyp-body">
+        <div class="anchor-scores">
+          <span class="as as-p">Técnica 5,0 ✓</span>
+          <span class="as as-g">Gostaria de atuar como docente ✓</span>
+          <span class="as as-gray">Treinou vendedores na RB</span>
+          <span class="as as-gray">Pós + experiência de campo</span>
+        </div>
+        <div class="grid22">
+          <div class="block">
+            <h3>o que já tem</h3>
+            <ul>
+              <li>Declarou interesse em docência no checklist (Q7)</li>
+              <li>Já ensinou na prática: treinou vendedores na RB sem cargo para isso</li>
+              <li>Formação técnica sólida em Eng. Produção</li>
+              <li>Pós em SST abre cátedra técnica em cursos superiores</li>
+              <li>Perfeccionismo e rigor são atributos docentes relevantes</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3>o que falta construir</h3>
+            <ul>
+              <li>Experiência de campo sólida (5+ anos) para ter autoridade prática</li>
+              <li>Trabalhar a oratória — componente incontornável para docência</li>
+              <li>Especialização pedagógica (formação de formadores, didática)</li>
+              <li>Rede de contatos no meio acadêmico ou de treinamento corporativo</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3>próximos passos (preparação)</h3>
+            <ul>
+              <li>Não é rota de curto prazo — construir base técnica primeiro (hipóteses A ou B)</li>
+              <li>Começar oratória agora (Toastmasters, curso de comunicação)</li>
+              <li>Documentar cases e aprendizados ao longo da carreira</li>
+              <li>Explorar treinamentos corporativos internos como primeiro passo de ensino</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3>riscos e mitigações</h3>
+            <ul>
+              <li><strong>Risco principal:</strong> timidez e dificuldade com falar em público — inviabiliza a rota se não trabalhada</li>
+              <li><strong>Risco:</strong> remuneração docente em IES pode ser baixa — consultoria como complemento</li>
+              <li><strong>Mitigação:</strong> hipótese de maior satisfação a longo prazo, mas depende de base construída antes</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="tab-comp" class="panel">
+    <table class="comp-table">
+      <colgroup>
+        <col style="width:22%">
+        <col style="width:19.5%">
+        <col style="width:19.5%">
+        <col style="width:19.5%">
+        <col style="width:19.5%">
+      </colgroup>
+      <thead>
+        <tr>
+          <th>Dimensão</th>
+          <th>A · Qualidade / Processos</th>
+          <th>B · Seg. do Trabalho</th>
+          <th>C · Dados / BI</th>
+          <th>D · Docência (longo)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Estilo de vida</td>
+          <td><span class="ind ind-g"></span>Favorável</td>
+          <td><span class="ind ind-b"></span>Parcial (campo)</td>
+          <td><span class="ind ind-g"></span>Favorável</td>
+          <td><span class="ind ind-b"></span>Parcial (exposição)</td>
+        </tr>
+        <tr>
+          <td>Potencial de renda</td>
+          <td><span class="ind ind-g"></span>Médio-alto</td>
+          <td><span class="ind ind-g"></span>Médio-alto + perícia</td>
+          <td><span class="ind ind-g"></span>Alto (mercado aquecido)</td>
+          <td><span class="ind ind-b"></span>Médio (IES + consultoria)</td>
+        </tr>
+        <tr>
+          <td>Risco de transição</td>
+          <td><span class="ind ind-g"></span>Baixo — formação direta</td>
+          <td><span class="ind ind-g"></span>Baixo — pós em curso</td>
+          <td><span class="ind ind-b"></span>Médio — certificar BI</td>
+          <td><span class="ind ind-r"></span>Alto — horizonte 5–8 anos</td>
+        </tr>
+        <tr>
+          <td>Uso de diferenciais únicos</td>
+          <td><span class="ind ind-g"></span>Muito alto</td>
+          <td><span class="ind ind-g"></span>Alto</td>
+          <td><span class="ind ind-g"></span>Alto (Eng. Prod. + dados)</td>
+          <td><span class="ind ind-b"></span>Médio (requer tempo)</td>
+        </tr>
+        <tr>
+          <td>Velocidade de execução</td>
+          <td><span class="ind ind-g"></span>Rápida (vagas abertas)</td>
+          <td><span class="ind ind-b"></span>Média (concluir pós)</td>
+          <td><span class="ind ind-b"></span>Média (certificar Power BI)</td>
+          <td><span class="ind ind-r"></span>Lenta — base antes</td>
+        </tr>
+        <tr>
+          <td>Compatibilidade c/ projeto de vida</td>
+          <td><span class="ind ind-g"></span>Alta</td>
+          <td><span class="ind ind-g"></span>Alta</td>
+          <td><span class="ind ind-g"></span>Alta</td>
+          <td><span class="ind ind-b"></span>Média (oratória é pré-req.)</td>
+        </tr>
+        <tr>
+          <td>Tensão com timidez</td>
+          <td><span class="ind ind-b"></span>Baixa (reuniões internas)</td>
+          <td><span class="ind ind-b"></span>Média (laudos, audiências)</td>
+          <td><span class="ind ind-g"></span>Baixa (trabalho técnico)</td>
+          <td><span class="ind ind-r"></span>Alta — incontornável</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="legend">
+      <span class="legend-item"><span class="ind ind-g"></span>Favorável</span>
+      <span class="legend-item"><span class="ind ind-b"></span>Parcial / atenção</span>
+      <span class="legend-item"><span class="ind ind-r"></span>Desfavorável / risco</span>
+    </div>
+  </div>
+
+  <div id="tab-plano" class="panel">
+    <div style="font-size:13px;color:#444;line-height:1.6;margin-bottom:1.5rem">Giovanna está desempregada e se sustenta sozinha. O plano de curto prazo precisa equilibrar recolocação imediata com construção de posicionamento de médio prazo. As quatro ações abaixo são independentes e podem correr em paralelo.</div>
+
+    <div class="plano">
+      <h3>0–6 meses · ações concretas</h3>
+
+      <div class="plano-item">
+        <div class="plano-num">1</div>
+        <div class="plano-text"><strong>Recolocação imediata — Analista de Qualidade ou de Processos.</strong> Título alinhado com Eng. de Produção, usa o que ela sabe fazer. Buscar empresa industrial ou de serviços com cultura de indicadores. Reformular currículo com foco em processos e resultados concretos (não cargos).</div>
+      </div>
+
+      <div class="plano-item">
+        <div class="plano-num">2</div>
+        <div class="plano-text"><strong>Certificação Power BI — 4 a 8 semanas.</strong> Microsoft Learn oferece trilha gratuita. Formaliza o que já sabe em BI e fortalece o perfil para hipótese C. Resultado: Power BI Data Analyst Associate (PL-300) como diferencial no currículo.</div>
+      </div>
+
+      <div class="plano-item">
+        <div class="plano-num">3</div>
+        <div class="plano-text"><strong>Concluir a pós em Segurança do Trabalho.</strong> Prioridade para a hipótese B. Mapear disciplinas restantes e prazo de conclusão. Manter cadastro de perita ativo na Justiça de SP — mesmo sem casos, a inscrição tem valor curricular.</div>
+      </div>
+
+      <div class="plano-item">
+        <div class="plano-num">4</div>
+        <div class="plano-text"><strong>Oratória como projeto paralelo — começar agora.</strong> Ela nomeia timidez como sua maior dificuldade. Toastmasters (gratuito, formato de clube) ou curso de comunicação. Não é sobre ser extrovertida — é sobre conseguir defender seu trabalho em reuniões e, futuramente, em sessões periciais ou docência. Benefício imediato: entrevistas de emprego.</div>
+      </div>
+    </div>
+
+    <div style="background:#f7f7f7;border-radius:8px;padding:1.25rem;margin-top:1.25rem;border-left:3px solid #EC1C5C">
+      <div style="font-size:12px;font-weight:500;color:#EC1C5C;margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.04em">atenção do orientador</div>
+      <div style="font-size:13px;color:#444;line-height:1.55">Giovanna tende ao perfeccionismo e à paralisia decisória. O plano acima tem quatro ações, mas a ação 1 (recolocação) é a única que não pode esperar. Nas primeiras semanas, todo o foco vai para reformulação de currículo e busca ativa. As demais ações entram depois que o processo seletivo estiver rodando — não antes.</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="brand">
+      <div class="dots">
+        <div class="dot" style="background:#67C089"></div>
+        <div class="dot" style="background:#4A8AC9"></div>
+        <div class="dot" style="background:#6D4C9E"></div>
+        <div class="dot" style="background:#EC1C5C"></div>
+      </div>
+      People & Paths · Definindo Caminhos
+    </div>
+    <div class="confidential">Uso interno · Orientação de carreira · v2 · 4 instrumentos</div>
+  </div>
+</div>
+
+<script>
+function showTab(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
